@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Anything Factory | Embodied AI, built to prompt</title>
+<meta name="description" content="Write a prompt. Receive a machine. Anything Factory builds embodied AI to order: you describe it in one sentence, we design it, assemble it and deliver it.">
+<meta property="og:title" content="Write a prompt. Receive a machine.">
+<meta property="og:description" content="Anything Factory builds embodied AI to order. One sentence from you. We design it, assemble it and deliver it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anything Factory">
+<meta property="og:url" content="https://anythingfactory.ai/">
+<link rel="canonical" href="https://anythingfactory.ai/">
+<meta property="og:image" content="https://anythingfactory.ai/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M16 8h32l8 8v32l-8 8H16l-8-8V16z' fill='%23fff'/%3E%3Crect x='14' y='24' width='36' height='14' fill='%23000'/%3E%3Crect x='21' y='27' width='5' height='8' fill='%23fff'/%3E%3Crect x='38' y='27' width='5' height='8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* anythingfactory.ai (2026-12-14). The product is embodied AI built from a prompt. Black and white. Points that assemble into bodies. */
+:root {
+  color-scheme: dark;
+  --black: #000000; --white: #FFFFFF; --hi: #E9E9E9; --mid: #9C9C9C; --low: #5E5E5E; --rule: rgba(255, 255, 255, 0.16); --rule-2: rgba(255, 255, 255, 0.36); --panel: #070707;
+  --display: 'Archivo', 'Arial Black', 'Helvetica Neue', sans-serif;
+  --text: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --data: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--black); scroll-behavior: smooth; }
+body { margin: 0; background: var(--black); color: var(--hi); font-family: var(--text); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.wrap { max-width: 78rem; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; line-height: 0.98; letter-spacing: -0.01em; margin: 0; color: var(--white); text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 4.5vw, 4rem); }
+h1 span { display: block; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3.4rem); }
+h3 { font-size: 1.12rem; letter-spacing: 0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.mono { font-family: var(--data); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+.mono b { color: var(--white); font-weight: 500; }
+.lede { font-size: clamp(1.06rem, 1.5vw, 1.22rem); color: var(--hi); max-width: 35rem; }
+.dim { color: var(--mid); }
+
+/* ---- top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--rule); }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand svg { width: 30px; height: 30px; display: block; }
+.brand span { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 1.12rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--white); }
+.brand span br { display: none; }
+.top nav { display: flex; align-items: center; gap: 22px; }
+.top nav a { text-decoration: none; }
+.top nav a.mono:hover { color: var(--white); }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 20px; border: 1px solid var(--white); background: var(--white); color: var(--black); font-family: var(--data); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap; border-radius: 0; }
+.btn:hover { background: var(--black); color: var(--white); }
+.btn[disabled] { opacity: 0.6; cursor: default; }
+
+/* ---- hero */
+.hero { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(20px, 3vw, 44px); align-items: stretch; padding-block: clamp(24px, 4vw, 52px); }
+.hero-copy { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
+.order { display: grid; gap: 0; max-width: 35rem; border: 1px solid var(--rule-2); }
+.order label { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); align-items: stretch; border-bottom: 1px solid var(--rule-2); }
+.order label span { font-family: var(--data); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); padding: 16px 0 0 16px; }
+.order input, .order textarea { width: 100%; min-width: 0; border: 0; background: var(--black); color: var(--white); padding: 14px 16px; font-family: var(--data); font-size: 0.98rem; letter-spacing: 0.02em; line-height: 1.45; border-radius: 0; resize: none; }
+.order textarea { min-height: 4.6rem; }
+.order input::placeholder, .order textarea::placeholder { color: var(--low); }
+.order input:focus, .order textarea:focus { outline: none; background: #0d0d0d; }
+.order .btn { width: 100%; height: 54px; border: 0; }
+.order .btn:hover { box-shadow: inset 0 0 0 1px var(--white); }
+.done { display: none; font-family: var(--data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); border: 1px solid var(--white); padding: 16px 18px; max-width: 35rem; }
+.done small { display: block; color: var(--mid); margin-top: 8px; font-size: 0.78rem; text-transform: none; letter-spacing: 0.02em; }
+.done .again { display: block; margin-top: 14px; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--white); color: var(--white); font: inherit; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; border-radius: 0; }
+.signed .order, .signed .when-open { display: none; }
+.signed .done { display: block; }
+
+.stage { position: relative; align-self: start; height: clamp(440px, calc(100vh - 170px), 700px); border: 1px solid var(--rule); background: radial-gradient(ellipse at 50% 55%, #0e0e0e 0%, #000 64%); overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.corner { position: absolute; width: 18px; height: 18px; border: 1px solid var(--white); pointer-events: none; }
+.corner.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; } .corner.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.corner.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; } .corner.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+.stage .line-in { position: absolute; left: 36px; right: 36px; top: 18px; pointer-events: none; display: grid; gap: 6px; }
+.stage .line-in .p { font-family: var(--data); font-size: clamp(0.82rem, 1.5vw, 1rem); letter-spacing: 0.04em; color: var(--white); min-height: 1.5em; }
+.stage .line-in .p::after { content: ""; display: inline-block; width: 0.55em; height: 1.05em; background: var(--white); margin-left: 4px; vertical-align: -0.16em; animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.stage .under { position: absolute; left: 36px; right: 36px; bottom: 16px; display: grid; gap: 12px; pointer-events: none; }
+.stage .readout { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: auto; }
+.phase { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.phase span { font-family: var(--data); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--low); border-top: 2px solid var(--rule); padding-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.3s, border-color 0.3s; }
+.phase span.on { color: var(--white); border-top-color: var(--white); }
+.chip { font-family: var(--data); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; background: transparent; color: var(--mid); border: 1px solid var(--rule-2); padding: 7px 11px; cursor: pointer; border-radius: 0; }
+.chip:hover { color: var(--white); border-color: var(--white); }
+.chip[aria-pressed=true] { background: var(--white); color: var(--black); border-color: var(--white); }
+
+/* ---- sections */
+section { padding-block: clamp(56px, 9vw, 124px); border-top: 1px solid var(--rule); }
+.head { display: grid; gap: 18px; margin-bottom: clamp(28px, 4vw, 52px); max-width: 60rem; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); border-right: 0; border-bottom: 0; position: relative; }
+.cell { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 22px 22px 26px; min-width: 0; display: grid; gap: 12px; align-content: start; }
+.cell p { color: var(--mid); font-size: 0.98rem; }
+.cell .spec { font-family: var(--data); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); border-top: 1px dotted var(--rule-2); padding-top: 10px; }
+.flow { height: 2px; background: var(--rule); position: relative; overflow: hidden; margin-bottom: -1px; }
+.flow i { position: absolute; top: 0; left: -12%; width: 12%; height: 2px; background: linear-gradient(to right, transparent, var(--white)); animation: flow 3.2s linear infinite; }
+@keyframes flow { to { left: 100%; } }
+.after { margin-top: 22px; }
+
+.build { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.stage.small { align-self: stretch; height: auto; min-height: clamp(380px, 56vh, 600px); }
+.stage svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stage svg.wires path { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; }
+.stage svg.wires circle { fill: var(--white); }
+.tag { position: absolute; font-family: var(--data); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); white-space: nowrap; pointer-events: none; line-height: 1.25; }
+.tag b { display: block; color: var(--white); font-weight: 500; }
+.tag.left { text-align: right; }
+.stage .title { position: absolute; left: 36px; top: 16px; right: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; pointer-events: none; }
+.stage .foot { position: absolute; left: 36px; bottom: 16px; right: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; pointer-events: none; }
+.side { display: grid; gap: 0; border: 1px solid var(--rule); }
+.panel { padding: 16px 18px 18px; min-width: 0; background: var(--panel); border-bottom: 1px solid var(--rule); }
+.panel:last-child { border-bottom: 0; }
+.panel h3 { font-family: var(--data); font-stretch: 100%; font-weight: 500; font-size: 0.74rem; letter-spacing: 0.14em; color: var(--mid); display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.panel h3 b { color: var(--white); font-weight: 500; }
+.kv { display: grid; gap: 7px; font-family: var(--data); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.kv div { display: flex; justify-content: space-between; gap: 12px; color: var(--mid); border-bottom: 1px dotted var(--rule); padding-bottom: 6px; }
+.kv div b { color: var(--white); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.panel canvas { display: block; width: 100%; height: 84px; }
+.panel .btn { width: 100%; height: 40px; margin-top: 12px; background: var(--black); color: var(--white); }
+.panel .btn:hover { background: var(--white); color: var(--black); }
+.film { position: relative; border: 1px solid var(--rule-2); background: #050505; max-width: 62rem; margin-top: clamp(20px, 3vw, 40px); }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 920; background: #050505; }
+.film-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 12px 14px; border-top: 1px solid var(--rule); }
+
+.method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+.solver { border: 1px solid var(--rule); background: var(--panel); }
+.solver canvas { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; }
+.solver .out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.solver .out div { padding: 12px 14px; border-right: 1px solid var(--rule); font-family: var(--data); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); min-width: 0; }
+.solver .out div:last-child { border-right: 0; }
+.solver .out b { display: block; color: var(--white); font-weight: 500; font-size: 1.05rem; letter-spacing: 0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.eq { font-family: var(--data); font-size: 0.86rem; letter-spacing: 0.04em; color: var(--white); display: grid; gap: 10px; margin-top: 22px; }
+.eq div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 14px; border-top: 1px dotted var(--rule-2); padding-top: 10px; }
+.eq div span { color: var(--mid); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.track { display: grid; gap: 0; border-left: 1px solid var(--rule-2); margin-left: 6px; }
+.stop { position: relative; display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 8px clamp(16px, 4vw, 56px); padding: 22px 0 30px 28px; border-bottom: 1px solid var(--rule); }
+.stop::before { content: ""; position: absolute; left: -7px; top: 30px; width: 13px; height: 13px; border: 1px solid var(--white); background: var(--black); }
+.stop.now::before { background: var(--white); }
+.stop .year { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1; color: var(--white); }
+.stop:not(.now) .year { color: transparent; -webkit-text-stroke: 1px var(--white); }
+.stop h3 { margin-bottom: 8px; }
+.stop p { color: var(--mid); max-width: 40rem; }
+.stop .mono { margin-top: 8px; }
+
+.access { display: grid; gap: 22px; justify-items: start; }
+.access .order, .access .done { width: 100%; }
+footer { border-top: 1px solid var(--rule); padding-block: 26px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; }
+footer .links { display: flex; gap: 18px; }
+
+@media (max-width: 980px) {
+  .hero, .build, .method { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 20px; }
+  .hero-copy { display: contents; }
+  .hero-copy > .mono:first-child { order: 1; } .hero-copy > h1 { order: 2; } .hero > .stage { order: 3; } .hero-copy > .lede { order: 4; } .hero-copy > form { order: 5; } .hero-copy > .when-open { order: 6; } .hero-copy > .done { order: 7; }
+  .stage { height: clamp(400px, 62vh, 560px); }
+  .stage .line-in, .stage .under, .stage .title, .stage .foot { left: 18px; right: 18px; }
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tag, .stage svg.wires { display: none; }
+}
+@media (max-width: 560px) {
+  .grid4 { grid-template-columns: minmax(0, 1fr); }
+  .top nav a.mono { display: none; }
+  .top { padding-block: 14px; gap: 10px; }
+  .brand { gap: 9px; } .brand svg { width: 30px; height: 30px; } .brand span { font-size: 0.8rem; line-height: 1.02; } .brand span br { display: inline; }
+  .top .btn { height: 40px; padding: 0 12px; font-size: 0.68rem; letter-spacing: 0.08em; }
+  .stage .line-in, .stage .under, .stage .title, .stage .foot { left: 16px; right: 16px; }
+  .chip { padding: 6px 9px; font-size: 0.66rem; }
+  .order label { grid-template-columns: minmax(0, 1fr); }
+  .order label span { padding: 12px 16px 0; }
+  .stop { grid-template-columns: minmax(0, 1fr); }
+  .solver .out { grid-template-columns: minmax(0, 1fr); }
+  .solver .out div { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .eq div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flow i, .stage .line-in .p::after { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="Anything Factory">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 8h32l8 8v32l-8 8H16l-8-8V16z" fill="#fff"/><rect x="14" y="24" width="36" height="14" fill="#000"/><rect x="21" y="27" width="5" height="8" fill="#fff"/><rect x="38" y="27" width="5" height="8" fill="#fff"/></svg>
+    <span>Anything<br> Factory</span>
+  </a>
+  <nav>
+    <a class="mono" href="#process">Process</a>
+    <a class="mono" href="#build">Build 001</a>
+    <a class="btn" href="#prompt">Submit a prompt</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-copy" data-signup-scope>
+      <p class="mono"><b>Embodied AI</b> / built to prompt</p>
+      <h1><span data-scramble>Write a prompt.</span> <span data-scramble>Receive a machine.</span></h1>
+      <p class="lede">Describe it in one sentence: what it is, and what it should do. We design the body and the mind, assemble it, and deliver it to you.</p>
+      <form class="order" action="https://assets.mailerlite.com/jsonp/2797113/forms/204187385421891040/subscribe" method="post" target="_blank">
+        <label><span>Prompt</span><textarea id="prompt-top" name="fields[prompt]" rows="2" maxlength="240" required placeholder="a capybara that follows me around the house" aria-label="What should we embody? Describe it in one sentence"></textarea></label>
+        <label><span>Email</span><input type="email" id="email-top" name="fields[email]" required autocomplete="email" inputmode="email" placeholder="where we answer you" aria-label="Your email address"></label>
+        <input type="hidden" name="fields[company]" value="">
+        <input type="hidden" name="ml-submit" value="1">
+        <input type="hidden" name="anticsrf" value="true">
+        <button class="btn" type="submit">Submit prompt</button>
+      </form>
+      <p class="mono when-open">Orders are not open. We are collecting prompts to choose what we build next. Adults only, 18 and over.</p>
+      <div class="done" role="status">Prompt received.<small>You will hear from us at the address you gave when orders open.</small><button class="again" type="button">Write another prompt</button></div>
+    </div>
+
+    <div class="stage" id="stage" aria-label="Thousands of points drift, then pull together into the form named in a prompt: a penguin, a capybara, a desk lamp, a four-legged robot. Bright nodes mark where its joints would be.">
+      <canvas id="swarm"></canvas>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="line-in"><span class="mono">Prompt</span><span class="p" id="typed"></span></div>
+      <div class="under">
+      <div class="phase" id="phase" aria-hidden="true"><span>Prompt</span><span>Points</span><span>Joints</span><span>Form</span></div>
+      <div class="readout"><span class="mono">Points <b>9,000</b></span><span class="mono">Joints <b id="r-joints">9</b></span><span class="mono">Status <b id="r-state">built: build 001</b></span></div>
+      <div class="chips" role="group" aria-label="Example prompts">
+        <button class="chip" type="button" data-form="penguin" aria-pressed="true">Penguin / built</button>
+        <button class="chip" type="button" data-form="capybara" aria-pressed="false">Capybara</button>
+        <button class="chip" type="button" data-form="lamp" aria-pressed="false">Desk lamp</button>
+        <button class="chip" type="button" data-form="quad" aria-pressed="false">Four legs</button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono"><b>Process</b></p>
+        <h2 data-scramble>From a sentence to a machine.</h2>
+        <p class="lede">Four stages. You do the first. We do the rest.</p>
+      </div>
+      <div class="flow" aria-hidden="true"><i></i></div>
+      <div class="grid4">
+        <div class="cell"><p class="mono">01 / you</p><h3>Prompt</h3><p>One sentence in plain words. The form, and what it should do. Nothing else is asked of you.</p><p class="spec">Input: text</p></div>
+        <div class="cell"><p class="mono">02 / us</p><h3>Design</h3><p>The sentence becomes a body: skeleton, joints, motors, sensors, shell. It is solved as a physics problem before any part exists.</p><p class="spec">Balance / torque / collisions</p></div>
+        <div class="cell"><p class="mono">03 / us</p><h3>Assemble</h3><p>The parts are printed and built. A real-time speech model is connected to every motor, so the mind can call each movement.</p><p class="spec">Body + mind</p></div>
+        <div class="cell"><p class="mono">04 / us</p><h3>Deliver</h3><p>It is tested until it hears, sees, speaks and moves without help. Then it ships to you.</p><p class="spec">Output: a machine</p></div>
+      </div>
+      <p class="mono after">Build 001 went from prompt to an unscripted conversation in 32 days. Delivery to customers has not opened.</p>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono"><b>Build 001</b> / prompt: "a penguin that talks and dances"</p>
+        <h2 data-scramble>One prompt. One machine. 32 days.</h2>
+        <p class="lede">Nine motors, two cameras, one microphone, a voice. 864 grams. This is its design data. Turn it.</p>
+      </div>
+      <div class="build">
+        <div class="stage small" id="stage2" aria-label="Build 001 turning slowly, drawn from its design data: the shell as points, and the nine motors, computer, cameras and battery inside it as lines.">
+          <canvas id="holo"></canvas>
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div class="title"><span class="mono"><b>Build 001</b> / design data</span><span class="mono">Scale 1 : 1</span></div>
+          <div class="foot"><span class="mono">Shell points <b>19,859</b></span><span class="mono">Part edges <b>12,307</b></span><span class="mono">Parts <b>91</b></span></div>
+        </div>
+        <div class="side">
+          <div class="panel">
+            <h3><span>Specification</span><b>measured</b></h3>
+            <div class="kv">
+              <div><span>Mass</span><b>864 g</b></div>
+              <div><span>Height</span><b>230 mm</b></div>
+              <div><span>Actuators</span><b>9</b></div>
+              <div><span>Vision</span><b>2 cameras</b></div>
+              <div><span>Hearing</span><b>1 microphone</b></div>
+              <div><span>Balance</span><b>inertial sensor</b></div>
+              <div><span>Compute</span><b>8 cores, on board</b></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3><span>Voice</span><b id="vstate">recorded from build 001</b></h3>
+            <canvas id="wave" width="600" height="168"></canvas>
+            <button class="btn" id="play" type="button">Play</button>
+            <audio id="voice" src="assets/voice.mp4" preload="none"></audio>
+          </div>
+        </div>
+      </div>
+      <div class="film">
+        <video src="assets/log-001.mp4" poster="assets/log-001.jpg" controls playsinline preload="none" aria-label="Build 001, a small penguin-shaped machine, talks with a second robot and then dances with it"></video>
+        <div class="film-meta"><span class="mono">Build 001 beside a Reachy Mini (Pollen Robotics)</span><span class="mono">Recorded 13 Dec 2026 / cut for length / music replaced</span></div>
+      </div>
+      <p class="lede dim" style="margin-top:20px">No script and no remote control. We asked the second robot to say hello. Everything build 001 says and does in this recording is its own.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap method">
+      <div class="head" style="margin-bottom:0">
+        <p class="mono"><b>Method</b></p>
+        <h2 data-scramble>Physics first. Plastic second.</h2>
+        <p class="lede">A body that falls over is not a product. So every build is solved before it is made: where its weight sits, what each joint has to hold, and what it would hit as it moves.</p>
+        <div class="eq" aria-label="What is solved for every body">
+          <div><span>Balance</span>centre of mass inside the support polygon</div>
+          <div><span>Joint load</span>&tau; &ge; m &middot; g &middot; r, at every joint, in every pose</div>
+          <div><span>Clearance</span>no two parts share space at any joint angle</div>
+          <div><span>Build 001</span>91 parts, each pair checked</div>
+        </div>
+      </div>
+      <div class="solver">
+        <canvas id="solver" width="1000" height="600" aria-label="A drawing of build 001's two feet from above, with a dot for where its weight falls moving inside the outline of the feet, and the distance to the nearest edge"></canvas>
+        <div class="out"><div>Support polygon<b>100 &times; 96 mm</b></div><div>Margin to edge<b id="s-margin">31 mm</b></div><div>State<b id="s-state">stable</b></div></div>
+      </div>
+    </div>
+    <div class="wrap"><p class="mono" style="margin-top:14px">Balance check, drawn with build 001's real foot outline. The moving dot is a simulation on this page.</p></div>
+  </section>
+
+  <section id="trajectory">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono"><b>Trajectory</b> / 2026 to 2036</p>
+        <h2 data-scramble>Ten years to embodiment on demand.</h2>
+        <p class="lede">The first line is done. Each line after it is a projection: where we are taking this, with a year we can be held to.</p>
+      </div>
+      <div class="track">
+        <div class="stop now"><span class="year">2026</span><div><h3>One prompt, one machine</h3><p>Build 001. Designed, printed and assembled by hand in 32 days. It hears, sees, speaks and moves.</p><p class="mono"><b>Done</b></p></div></div>
+        <div class="stop"><span class="year">2027</span><div><h3>Days, not weeks</h3><p>The path from a sentence to a printable skeleton runs without us. Builds walk. The first ones are delivered.</p><p class="mono">Projection</p></div></div>
+        <div class="stop"><span class="year">2029</span><div><h3>Any form</h3><p>Two legs, four legs, wings, or no animal at all. One mind that moves into whatever body the prompt describes.</p><p class="mono">Projection</p></div></div>
+        <div class="stop"><span class="year">2031</span><div><h3>Bodies that work</h3><p>Built strong enough to carry, fetch and keep watch, and taught by living where they are used.</p><p class="mono">Projection</p></div></div>
+        <div class="stop"><span class="year">2036</span><div><h3>Embodiment on demand</h3><p>If you can describe it, it can be built, with a mind in it, and at your door within the week.</p><p class="mono">Projection</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prompt">
+    <div class="wrap access" data-signup-scope>
+      <p class="mono"><b>Prompt</b></p>
+      <h2 data-scramble>What should we embody?</h2>
+      <p class="lede when-open">One sentence: what it is, and what it should do.</p>
+      <form class="order" action="https://assets.mailerlite.com/jsonp/2797113/forms/204187385421891040/subscribe" method="post" target="_blank">
+        <label><span>Prompt</span><textarea id="prompt-bottom" name="fields[prompt]" rows="2" maxlength="240" required placeholder="a desk lamp that listens and turns to me" aria-label="What should we embody? Describe it in one sentence"></textarea></label>
+        <label><span>Email</span><input type="email" id="email-bottom" name="fields[email]" required autocomplete="email" inputmode="email" placeholder="where we answer you" aria-label="Your email address"></label>
+        <input type="hidden" name="fields[company]" value="">
+        <input type="hidden" name="ml-submit" value="1">
+        <input type="hidden" name="anticsrf" value="true">
+        <button class="btn" type="submit">Submit prompt</button>
+      </form>
+      <p class="mono when-open">Orders are not open. No payment is taken. Adults only, 18 and over.</p>
+      <div class="done" role="status">Prompt received.<small>You will hear from us at the address you gave when orders open.</small><button class="again" type="button">Write another prompt</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="mono"><b>Anything Factory</b> / embodied AI</span>
+  <span class="mono">One build exists. Recordings are real. Projections are labelled.</span>
+  <span class="mono links" id="links"></span>
+  <span class="mono">&copy; 2026</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var SOCIAL = { x: '', instagram: '' };            /* his handles go here, without the @ */
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var links = $('links');
+  if (SOCIAL.x) links.insertAdjacentHTML('beforeend', '<a href="https://x.com/' + encodeURIComponent(SOCIAL.x) + '" rel="noopener">X</a>');
+  if (SOCIAL.instagram) links.insertAdjacentHTML('beforeend', '<a href="https://instagram.com/' + encodeURIComponent(SOCIAL.instagram) + '" rel="noopener">Instagram</a>');
+
+  /* ---- the prompt forms: both post to the same list; the prompt rides in two fields so it is kept either way */
+  var scopes = document.querySelectorAll('[data-signup-scope]'), prompts = [$('prompt-top'), $('prompt-bottom')];
+  function signed() { scopes.forEach(function (s) { s.classList.add('signed'); }); if (window.swarmSend) window.swarmSend(); }
+  document.querySelectorAll('.again').forEach(function (a) { a.addEventListener('click', function () {
+    scopes.forEach(function (s) { s.classList.remove('signed'); }); prompts.forEach(function (t) { t.value = ''; });
+    document.querySelectorAll('form.order button').forEach(function (b) { b.disabled = false; b.textContent = 'Submit prompt'; });
+    if (window.swarmText) window.swarmText(''); (a.closest('[data-signup-scope]').querySelector('textarea') || a).focus();
+  }); });
+  document.querySelectorAll('form.order').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = form.querySelector('button'); b.disabled = true; b.textContent = 'Sending';
+      form.querySelector('input[name="fields[company]"]').value = 'PROMPT: ' + form.querySelector('textarea').value;
+      fetch(form.action, { method: 'POST', body: new FormData(form) }).then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.success) signed(); else throw new Error('refused'); })
+        .catch(function () { b.disabled = false; b.textContent = 'Submit prompt'; form.submit(); });
+    });
+  });
+  prompts.forEach(function (ta) {
+    ta.addEventListener('input', function () { prompts.forEach(function (o) { if (o !== ta) o.value = ta.value; }); if (window.swarmText) window.swarmText(ta.value); });
+  });
+
+  /* ---- headings decode themselves once, when first seen */
+  if (!still && 'IntersectionObserver' in window) {
+    var glyphs = 'ABCDEFGHIKLMNOPRSTUVXYZ0123456789/#<>';
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return; io.unobserve(en.target);
+        var el = en.target, text = el.textContent, t0 = performance.now(), dur = 650 + text.length * 13;
+        (function step(now) {
+          var p = Math.min(1, (now - t0) / dur), n = Math.floor(p * text.length), out = text.slice(0, n);
+          for (var i = n; i < text.length; i++) out += text[i] === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0];
+          el.textContent = out; if (p < 1) requestAnimationFrame(step); else el.textContent = text;
+        })(t0);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('[data-scramble]').forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- the balance check: build 001's real foot outline (two soles, 100 x 44 mm, 8 mm apart), and a simulated weight point */
+  (function () {
+    var c = $('solver'), x = c.getContext('2d'), W = c.width, H = c.height, k = 4.6, ox = W / 2, oy = H / 2, margin = $('s-margin'), state = $('s-state'), vis = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(c);
+    function P(a, b) { return [ox + b * k, oy - a * k]; }                      /* a = forward (mm), b = to its left (mm) */
+    function draw(t) {
+      x.clearRect(0, 0, W, H); x.lineWidth = 1;
+      x.strokeStyle = 'rgba(255,255,255,0.10)'; x.beginPath(); for (var g = -100; g <= 100; g += 10) { var p = P(-70, g), q = P(70, g); x.moveTo(p[0], p[1]); x.lineTo(q[0], q[1]); } for (g = -70; g <= 70; g += 10) { p = P(g, -100); q = P(g, 100); x.moveTo(p[0], p[1]); x.lineTo(q[0], q[1]); } x.stroke();
+      x.strokeStyle = 'rgba(255,255,255,0.55)'; x.setLineDash([6, 6]); x.strokeRect(P(55, -48)[0], P(55, -48)[1], 96 * k, 100 * k); x.setLineDash([]);
+      x.strokeStyle = '#fff'; x.lineWidth = 2; [[4, 48], [-48, -4]].forEach(function (f) { var a = P(55, f[0]); x.strokeRect(a[0], a[1], (f[1] - f[0]) * k, 100 * k); });
+      var cx = still ? 2 : 14 * Math.sin(t * 0.7) + 6 * Math.sin(t * 1.9), cy = still ? 0 : 22 * Math.sin(t * 0.45 + 1) + 7 * Math.sin(t * 1.3), m = Math.min(55 - cx, cx + 45, 48 - cy, cy + 48), c0 = P(cx, cy);
+      x.strokeStyle = 'rgba(255,255,255,0.5)'; x.lineWidth = 1; x.beginPath(); x.moveTo(c0[0] - 22, c0[1]); x.lineTo(c0[0] + 22, c0[1]); x.moveTo(c0[0], c0[1] - 22); x.lineTo(c0[0], c0[1] + 22); x.stroke();
+      x.beginPath(); x.arc(c0[0], c0[1], m * k, 0, 6.2832); x.strokeStyle = 'rgba(255,255,255,0.28)'; x.stroke();
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(c0[0], c0[1], 7, 0, 6.2832); x.fill();
+      x.font = '500 22px "IBM Plex Mono", monospace'; x.fillStyle = 'rgba(255,255,255,0.7)'; x.fillText('CENTRE OF MASS', c0[0] + 16, c0[1] - 14); x.fillText('TOE', ox - 20, P(55, 0)[1] - 12); x.fillText('HEEL', ox - 26, P(-45, 0)[1] + 30);
+      margin.textContent = m.toFixed(0) + ' mm'; state.textContent = m > 8 ? 'stable' : 'at the edge';
+    }
+    (function loop(now) { if (vis) draw(now / 1000); if (!still) requestAnimationFrame(loop); })(0);
+  })();
+
+  /* ---- the voice panel: its real recorded line */
+  var wave = $('wave'), wx = wave.getContext('2d'), voice = $('voice'), env = null, vsecs = 3.8, playBtn = $('play'), vstate = $('vstate'), beak = 0;
+  function showWave() {
+    var W = wave.width, H = wave.height; wx.clearRect(0, 0, W, H); if (!env) return;
+    var n = env.length, bw = W / n, p = voice.paused ? -1 : voice.currentTime / vsecs;
+    for (var i = 0; i < n; i++) { var h = Math.max(2, env[i] * (H - 14)); wx.fillStyle = (p >= 0 && i / n <= p) ? '#fff' : 'rgba(255,255,255,0.38)'; wx.fillRect(i * bw + 1, (H - h) / 2, Math.max(1, bw - 2), h); }
+    if (p >= 0) { wx.fillStyle = '#fff'; wx.fillRect(Math.min(W - 2, p * W), 0, 2, H); }
+  }
+  fetch('assets/voice.json').then(function (r) { return r.json(); }).then(function (d) { env = d.env; vsecs = d.secs; showWave(); }).catch(function () {});
+  playBtn.addEventListener('click', function () {
+    if (!voice.paused) { voice.pause(); voice.currentTime = 0; return; }
+    voice.currentTime = 0; voice.play().then(function () { playBtn.textContent = 'Stop'; vstate.textContent = 'playing'; }, function () {});
+  });
+  voice.addEventListener('pause', function () { playBtn.textContent = 'Play'; vstate.textContent = 'recorded from build 001'; beak = 0; showWave(); });
+  voice.addEventListener('ended', function () { voice.currentTime = 0; });
+
+  if (!window.THREE) return;
+  var DATA = fetch('assets/k01.json').then(function (r) { return r.json(); });
+  function dec(b64, q) { var bin = atob(b64), n = bin.length >> 1, out = new Float32Array(n); for (var i = 0; i < n; i++) { var v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v > 32767) v -= 65536; out[i] = v / q; } return out; }
+
+  /* =====================================================================================================================
+     THE SWARM: nine thousand points that pull together into whatever a prompt names.
+     The penguin is build 001's real shell. The other forms are sketches made of simple solids: examples of prompts, not machines we have built.
+     ===================================================================================================================== */
+  (function () {
+    var N = 9000, stage = $('stage'), canvas = $('swarm'), renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 10, 5000), spin = new THREE.Group(); scene.add(spin);
+    var R = Math.random;
+    function unit() { var x, y, z, l; do { x = R() * 2 - 1; y = R() * 2 - 1; z = R() * 2 - 1; l = x * x + y * y + z * z; } while (l > 1 || l < 1e-4); l = Math.sqrt(l); return [x / l, y / l, z / l]; }
+    function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+    function len(a) { return Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]); }
+    function frame(d) { var l = len(d), w = [d[0] / l, d[1] / l, d[2] / l], a = Math.abs(w[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], u = [a[1] * w[2] - a[2] * w[1], a[2] * w[0] - a[0] * w[2], a[0] * w[1] - a[1] * w[0]], ul = len(u); u = [u[0] / ul, u[1] / ul, u[2] / ul]; return [u, [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]], w, l]; }
+    /* simple solids: each can give a point on its skin, and say whether a point is inside it */
+    var S = {
+      e: function (c, r) { return { w: 4.2 * Math.pow((Math.pow(r[0] * r[1], 1.6) + Math.pow(r[0] * r[2], 1.6) + Math.pow(r[1] * r[2], 1.6)) / 3, 0.625), p: function () { var u = unit(); return [c[0] + r[0] * u[0], c[1] + r[1] * u[1], c[2] + r[2] * u[2]]; }, i: function (q) { var x = (q[0] - c[0]) / r[0], y = (q[1] - c[1]) / r[1], z = (q[2] - c[2]) / r[2]; return x * x + y * y + z * z < 0.94; } }; },
+      c: function (a, b, r) { var f = frame(sub(b, a)); return { w: 6.283 * r * f[3] + 12.6 * r * r, p: function () { if (R() < (6.283 * r * f[3]) / (6.283 * r * f[3] + 12.6 * r * r)) { var t = R() * f[3], g = R() * 6.2832, cs = Math.cos(g) * r, sn = Math.sin(g) * r; return [a[0] + f[2][0] * t + f[0][0] * cs + f[1][0] * sn, a[1] + f[2][1] * t + f[0][1] * cs + f[1][1] * sn, a[2] + f[2][2] * t + f[0][2] * cs + f[1][2] * sn]; } var u = unit(), e = (u[0] * f[2][0] + u[1] * f[2][1] + u[2] * f[2][2]) > 0 ? b : a; return [e[0] + r * u[0], e[1] + r * u[1], e[2] + r * u[2]]; }, i: function (q) { var v = sub(q, a), t = Math.max(0, Math.min(f[3], v[0] * f[2][0] + v[1] * f[2][1] + v[2] * f[2][2])), d = [v[0] - f[2][0] * t, v[1] - f[2][1] * t, v[2] - f[2][2] * t]; return len(d) < r * 0.96; } }; },
+      b: function (c, h) { return { w: 8 * (h[0] * h[1] + h[0] * h[2] + h[1] * h[2]), p: function () { var A = [h[1] * h[2], h[0] * h[2], h[0] * h[1]], k = R() * (A[0] + A[1] + A[2]), ax = k < A[0] ? 0 : k < A[0] + A[1] ? 1 : 2, q = [(R() * 2 - 1) * h[0], (R() * 2 - 1) * h[1], (R() * 2 - 1) * h[2]]; q[ax] = (R() < 0.5 ? -1 : 1) * h[ax]; return [c[0] + q[0], c[1] + q[1], c[2] + q[2]]; }, i: function (q) { return Math.abs(q[0] - c[0]) < h[0] * 0.97 && Math.abs(q[1] - c[1]) < h[1] * 0.97 && Math.abs(q[2] - c[2]) < h[2] * 0.97; } }; },
+      k: function (a, b, ra, rb, cap) { var f = frame(sub(b, a)); return { w: 3.1416 * (ra + rb) * Math.sqrt(f[3] * f[3] + (rb - ra) * (rb - ra)) + (cap ? 3.1416 * rb * rb : 0), p: function () { var side = 3.1416 * (ra + rb) * f[3], top = cap ? 3.1416 * rb * rb : 0, g = R() * 6.2832, t, r; if (R() < side / (side + top)) { t = R(); r = ra + (rb - ra) * t; } else { t = 1; r = rb * Math.sqrt(R()); } var cs = Math.cos(g) * r, sn = Math.sin(g) * r; return [a[0] + f[2][0] * f[3] * t + f[0][0] * cs + f[1][0] * sn, a[1] + f[2][1] * f[3] * t + f[0][1] * cs + f[1][1] * sn, a[2] + f[2][2] * f[3] * t + f[0][2] * cs + f[1][2] * sn]; }, i: function () { return false; } }; }
+    };
+    function sample(solids) {
+      var out = new Float32Array(N * 3), total = 0, i, n = 0, guard = 0; solids.forEach(function (s) { total += s.w; });
+      while (n < N && guard++ < N * 30) {
+        var k = R() * total, s = null; for (i = 0; i < solids.length; i++) { k -= solids[i].w; if (k <= 0) { s = solids[i]; break; } } s = s || solids[solids.length - 1];
+        var p = s.p(), inside = false; for (i = 0; i < solids.length; i++) if (solids[i] !== s && solids[i].i(p)) { inside = true; break; }
+        if (!inside) { out[n * 3] = p[0]; out[n * 3 + 1] = p[1]; out[n * 3 + 2] = p[2]; n++; }
+      }
+      return out;
+    }
+    function legs(x, zf, zb, top, r) { return [S.c([x, top, zf], [x, 0, zf], r), S.c([-x, top, zf], [-x, 0, zf], r), S.c([x, top, zb], [x, 0, zb], r), S.c([-x, top, zb], [-x, 0, zb], r)]; }
+    var FORMS = {
+      cloud: { pts: (function () { var o = new Float32Array(N * 3); for (var i = 0; i < N; i++) { var u = unit(), r = 90 + 90 * Math.pow(R(), 0.5); o[i * 3] = u[0] * r * 1.25; o[i * 3 + 1] = 112 + u[1] * r * 0.8; o[i * 3 + 2] = u[2] * r; } return o; })(), joints: [] },
+      capybara: { prompt: 'a capybara that follows me around the house', state: 'example prompt, not built', nj: 7,
+        pts: sample([S.e([0, 80, 4], [50, 46, 86]), S.e([0, 82, -52], [52, 48, 58]), S.e([0, 106, 104], [33, 34, 44]), S.b([0, 99, 142], [23, 21, 14]), S.e([21, 137, 88], [9, 10, 6]), S.e([-21, 137, 88], [9, 10, 6])].concat(legs(30, 58, -62, 44, 14))),
+        joints: [[0, 108, 78], [0, 92, 132], [30, 46, 58], [-30, 46, 58], [30, 46, -62], [-30, 46, -62], [0, 136, 88]] },
+      lamp: { prompt: 'a desk lamp that listens and turns to me', state: 'example prompt, not built', nj: 4,
+        pts: sample([S.k([0, 0, 0], [0, 14, 0], 64, 58, true), S.c([0, 14, 0], [-30, 120, 6], 7), S.e([-30, 120, 6], [12, 12, 12]), S.c([-30, 120, 6], [34, 198, 18], 6), S.e([34, 198, 18], [12, 12, 12]), S.k([34, 198, 18], [88, 158, 40], 13, 48, false), S.e([82, 162, 38], [15, 15, 15])]),
+        joints: [[0, 15, 0], [-30, 120, 6], [34, 198, 18], [50, 186, 24]] },
+      quad: { prompt: 'a four-legged robot that meets me at the door', state: 'example prompt, not built', nj: 12,
+        pts: sample([S.b([0, 122, 0], [32, 24, 84]), S.b([0, 140, 112], [22, 19, 27]), S.c([0, 128, 82], [0, 136, 98], 13), S.c([0, 132, -84], [0, 160, -118], 5),
+          S.c([36, 112, 62], [44, 62, 44], 11), S.c([44, 62, 44], [42, 2, 66], 9), S.c([-36, 112, 62], [-44, 62, 44], 11), S.c([-44, 62, 44], [-42, 2, 66], 9),
+          S.c([36, 112, -62], [44, 62, -82], 11), S.c([44, 62, -82], [42, 2, -58], 9), S.c([-36, 112, -62], [-44, 62, -82], 11), S.c([-44, 62, -82], [-42, 2, -58], 9)]),
+        joints: [[36, 112, 62], [44, 62, 44], [-36, 112, 62], [-44, 62, 44], [36, 112, -62], [44, 62, -82], [-36, 112, -62], [-44, 62, -82], [0, 132, 90]] },
+      penguin: { prompt: 'a penguin that talks and dances', state: 'built: build 001', nj: 9, pts: null, joints: [] }
+    };
+    /* until the real data arrives, a stand-in penguin made of solids */
+    FORMS.penguin.pts = sample([S.e([0, 80, 0], [72, 80, 66]), S.e([0, 182, 6], [50, 46, 50]), S.k([0, 168, 50], [0, 162, 96], 16, 4, false), S.e([98, 96, 10], [26, 40, 14]), S.e([-98, 96, 10], [26, 40, 14]), S.b([26, 8, 22], [20, 8, 48]), S.b([-26, 8, 22], [20, 8, 48])]);
+    FORMS.penguin.joints = [[0, 124, -8], [18, 152, -8], [0, 162, 36], [34, 125, 1], [-34, 125, 1], [18, 47, 11], [-18, 47, 11], [23, 18, 20], [-23, 18, 20]];
+    DATA.then(function (d) {
+      var all = []; Object.keys(d.shell).forEach(function (g) { all.push(dec(d.shell[g], d.q)); });
+      var total = 0; all.forEach(function (a) { total += a.length / 3; }); var o = new Float32Array(N * 3);
+      for (var i = 0; i < N; i++) { var k = (R() * total) | 0, j = 0; while (k >= all[j].length / 3) { k -= all[j].length / 3; j++; } o[i * 3] = all[j][k * 3]; o[i * 3 + 1] = all[j][k * 3 + 1]; o[i * 3 + 2] = all[j][k * 3 + 2]; }
+      FORMS.penguin.pts = o; FORMS.penguin.joints = d.labels.filter(function (L) { return !L.minor; }).map(function (L) { return L.at; });
+      if (current === 'penguin') go('penguin', true);
+    }).catch(function () {});
+
+    var geo = new THREE.BufferGeometry(), aFrom = new Float32Array(FORMS.cloud.pts), aTo = new Float32Array(FORMS.cloud.pts), seed = new Float32Array(N);
+    for (var i = 0; i < N; i++) seed[i] = R();
+    geo.setAttribute('position', new THREE.BufferAttribute(aTo, 3)); geo.setAttribute('aFrom', new THREE.BufferAttribute(aFrom, 3)); geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+    var uni = { uT: { value: 1 }, uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uSize: { value: 1.9 }, uScan: { value: -999 } };
+    var mat = new THREE.ShaderMaterial({ uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'attribute vec3 aFrom; attribute float aSeed; uniform float uT; uniform float uTime; uniform float uPx; uniform float uSize; uniform float uScan; varying float vB;' +
+        'void main(){ float e = clamp(uT * 1.7 - aSeed * 0.7, 0.0, 1.0); e = e * e * (3.0 - 2.0 * e); float fly = sin(e * 3.14159);' +
+        'vec3 p = mix(aFrom, position, e); float a = aSeed * 43.0 + uTime * (0.6 + aSeed);' +
+        'p += vec3(sin(a * 1.3), cos(a * 0.9 + aSeed * 7.0), sin(a * 0.7 + 2.0)) * (70.0 * fly + 0.9);' +
+        'p.xz += vec2(-p.z, p.x) * 0.35 * fly; float sd = (p.y - uScan) / 5.0; float sc = exp(-sd * sd) * e; vB = 0.42 + 0.9 * fly + 0.25 * aSeed + 1.3 * sc;' +
+        'vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_PointSize = uSize * uPx * (700.0 / -mv.z) * (0.7 + 0.8 * aSeed + 0.9 * sc); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'varying float vB; void main(){ vec2 c = gl_PointCoord - 0.5; float r = dot(c, c); if (r > 0.25) discard; gl_FragColor = vec4(vec3(1.0), vB * (1.0 - r * 3.4)); }' });
+    var pts = new THREE.Points(geo, mat); pts.frustumCulled = false; spin.add(pts);
+    /* the joints: brighter nodes, each wired to the centre */
+    var jGeo = new THREE.BufferGeometry(), jMat = new THREE.PointsMaterial({ color: 0xffffff, size: 9, sizeAttenuation: false, transparent: true, opacity: 0 }), jPts = new THREE.Points(jGeo, jMat);
+    var lGeo = new THREE.BufferGeometry(), lMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }), lSeg = new THREE.LineSegments(lGeo, lMat); jPts.frustumCulled = lSeg.frustumCulled = false; spin.add(jPts); spin.add(lSeg);
+    function setJoints(list) {
+      var v = [], l = [], c = [0, 0, 0]; list.forEach(function (p) { c[0] += p[0]; c[1] += p[1]; c[2] += p[2]; }); if (list.length) { c[0] /= list.length; c[1] /= list.length; c[2] /= list.length; }
+      list.forEach(function (p) { v.push(p[0], p[1], p[2]); l.push(c[0], c[1], c[2], p[0], p[1], p[2]); });
+      jGeo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); lGeo.setAttribute('position', new THREE.Float32BufferAttribute(l, 3));
+    }
+    spin.position.set(0, -112, 0);
+    var current = 'cloud', tStart = -1e9, DUR = 2600, typedEl = $('typed'), typing = null, userText = false, auto = true, order = ['penguin', 'capybara', 'lamp', 'quad'], faceUser = false;
+    function type(text) { clearInterval(typing); var i = 0; typedEl.textContent = ''; if (still) { typedEl.textContent = text; return; } typing = setInterval(function () { typedEl.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typing); }, 26); }
+    function morph(target, joints) {
+      var now = performance.now(), t = Math.min(1, (now - tStart) / DUR), from = geo.attributes.aFrom.array, to = geo.attributes.position.array;
+      for (var i = 0; i < N; i++) { var e = Math.max(0, Math.min(1, t * 1.7 - seed[i] * 0.7)); e = e * e * (3 - 2 * e); for (var k = 0; k < 3; k++) from[i * 3 + k] = from[i * 3 + k] + (to[i * 3 + k] - from[i * 3 + k]) * e; }
+      to.set(target); geo.attributes.aFrom.needsUpdate = true; geo.attributes.position.needsUpdate = true; tStart = now; phaseNow = -1; setJoints(joints); jMat.opacity = 0; lMat.opacity = 0;
+    }
+    function go(key, quiet) {
+      var f = FORMS[key]; current = key; userText = false; faceUser = false; morph(f.pts, f.joints);
+      if (!quiet) type(f.prompt); $('r-joints').textContent = f.nj; $('r-state').textContent = f.state;
+      document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.form === key ? 'true' : 'false'); });
+    }
+    /* the visitor's own words, drawn in points */
+    var tc = document.createElement('canvas'); tc.width = 900; tc.height = 420; var tx = tc.getContext('2d');
+    window.swarmText = function (text) {
+      text = (text || '').trim(); auto = false;
+      if (!text) { auto = true; go(order[0]); return; }
+      tx.clearRect(0, 0, 900, 420); tx.fillStyle = '#fff'; tx.textAlign = 'center'; tx.textBaseline = 'middle';
+      var words = text.toUpperCase().split(/\s+/), lines = [], cur = '', size = text.length > 60 ? 52 : text.length > 28 ? 66 : 92; tx.font = '800 ' + size + 'px Archivo, Arial Black, sans-serif';
+      words.forEach(function (w) { var t2 = (cur + ' ' + w).trim(); if (tx.measureText(t2).width > 840 && cur) { lines.push(cur); cur = w; } else cur = t2; }); lines.push(cur); lines = lines.slice(0, 4);
+      lines.forEach(function (l, i) { tx.fillText(l, 450, 210 + (i - (lines.length - 1) / 2) * size * 1.08, 860); });
+      var px = tx.getImageData(0, 0, 900, 420).data, on = []; for (var y = 0; y < 420; y += 2) for (var x = 0; x < 900; x += 2) if (px[(y * 900 + x) * 4 + 3] > 120) on.push(x, y);
+      if (!on.length) return; var o = new Float32Array(N * 3), m = on.length / 2;
+      for (var i = 0; i < N; i++) { var k = (R() * m) | 0; o[i * 3] = (on[k * 2] - 450 + R() * 2) * 0.42; o[i * 3 + 1] = 112 - (on[k * 2 + 1] - 210 + R() * 2) * 0.42; o[i * 3 + 2] = (R() - 0.5) * 8; }
+      current = 'text'; userText = true; faceUser = true; morph(o, []); clearInterval(typing); typedEl.textContent = text; $('r-joints').textContent = '?'; $('r-state').textContent = 'your prompt';
+      document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    };
+    window.swarmSend = function () { var o = new Float32Array(N * 3); for (var i = 0; i < N; i++) { var u = unit(), r = 6 * R(); o[i * 3] = u[0] * r; o[i * 3 + 1] = 112 + u[1] * r; o[i * 3 + 2] = u[2] * r; } morph(o, []); $('r-state').textContent = 'prompt received'; auto = false; };
+    document.querySelectorAll('.chip').forEach(function (c) { c.addEventListener('click', function () { auto = false; go(c.dataset.form); setTimeout(function () { if (!userText) auto = true; }, 14000); }); });
+
+    var dragging = false, lastX = 0, vel = 0.0026;
+    canvas.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; canvas.style.cursor = 'grabbing'; });
+    window.addEventListener('pointerup', function () { dragging = false; canvas.style.cursor = 'grab'; });
+    window.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - lastX; lastX = e.clientX; spin.rotation.y += dx * 0.008; vel = dx * 0.0004; faceUser = false; });
+    /* the form is fitted to the free band between the prompt line and the read-outs, whatever the stage's size */
+    var lineIn = stage.querySelector('.line-in'), under = stage.querySelector('.under');
+    function size() {
+      var w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; jMat.size = Math.max(5, Math.min(9, w / 64));
+      var top = lineIn.offsetTop + lineIn.offsetHeight + 10, bot = under.offsetHeight + 26, band = Math.max(140, h - top - bot), k = 2 * Math.tan(13 * Math.PI / 180);
+      var dist = Math.max(262 / k * h / band, 372 / (k * camera.aspect)), shift = (h / 2 - (top + band / 2)) * (k * dist / h);
+      camera.position.set(0, 26 - shift, dist); camera.lookAt(0, -shift, 0); camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', size); size(); setTimeout(size, 600);
+    var vis = true, t0 = performance.now(), nextAt = t0 + 900, idx = -1, phaseNow = -1, phaseEls = $('phase').children;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(stage);
+    var lastFrame = 0;
+    function frameLoop(now, timed) {
+      if (!timed) requestAnimationFrame(frameLoop);
+      lastFrame = performance.now();
+      if (!vis) return;
+      if (auto && now > nextAt) { idx = (idx + 1) % order.length; go(order[idx]); nextAt = now + 8200; }
+      var t = Math.min(1, (now - tStart) / DUR); uni.uT.value = still ? 1 : t; uni.uTime.value = still ? 0 : (now - t0) / 1000;
+      var jo = FORMS[current] && FORMS[current].joints && FORMS[current].joints.length ? Math.max(0, Math.min(1, (now - tStart - DUR * 0.8) / 700)) : 0; jMat.opacity = jo; lMat.opacity = jo * 0.4;
+      var since = now - tStart, ph = still ? 3 : since < 500 ? 0 : since < DUR * 0.8 ? 1 : since < DUR * 0.8 + 900 ? 2 : 3;
+      if (ph !== phaseNow) { phaseNow = ph; for (var q = 0; q < 4; q++) phaseEls[q].className = (current === 'text' ? q <= Math.min(ph, 1) : q <= ph) ? 'on' : ''; }
+      uni.uScan.value = (still || since < DUR + 400) ? -999 : -20 + 290 * (((since - DUR - 400) % 4200) / 4200);
+      if (faceUser) { spin.rotation.y += (0 - Math.atan2(Math.sin(spin.rotation.y), Math.cos(spin.rotation.y))) * 0.08; }
+      else if (!dragging && !still) { spin.rotation.y += vel; vel += (0.0026 - vel) * 0.02; }
+      renderer.render(scene, camera);
+    }
+    if (still) { go('penguin'); auto = false; }
+    var deep = (location.hash || '').slice(1);                 /* anythingfactory.ai/#capybara opens on that example */
+    if (FORMS[deep] && deep !== 'cloud') { auto = false; go(deep); }
+    window.addEventListener('hashchange', function () { var h = (location.hash || '').slice(1); if (FORMS[h] && h !== 'cloud') { auto = false; go(h); } });
+    setInterval(function () { if (performance.now() - lastFrame > 600) frameLoop(performance.now(), true); }, 500);      /* keeps drawing, slowly, where the browser pauses animation frames */
+    requestAnimationFrame(frameLoop);
+  })();
+
+  /* =====================================================================================================================
+     BUILD 001: the real machine, from its own design data. Started only when it scrolls into view.
+     ===================================================================================================================== */
+  (function () {
+    var stage = $('stage2'), canvas = $('holo'), wires = $('wires'), started = false;
+    function start() {
+      if (started) return; started = true;
+      var renderer; try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 10, 4000), spin = new THREE.Group(), root = new THREE.Group(); root.position.set(0, -114, -8); spin.add(root); scene.add(spin); spin.rotation.y = -0.55;
+      var uni = { uScan: { value: 0 }, uSize: { value: 1.7 }, uPx: { value: renderer.getPixelRatio() } };
+      var pointMat = new THREE.ShaderMaterial({ uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: 'uniform float uScan; uniform float uSize; uniform float uPx; varying float vB; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); float d = (w.y - uScan) / 7.0; vB = 0.34 + 1.5 * exp(-d * d); vec4 mv = viewMatrix * w; gl_PointSize = uSize * uPx * (640.0 / -mv.z) * (1.0 + 0.9 * exp(-d * d)); gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'varying float vB; void main(){ vec2 c = gl_PointCoord - 0.5; float r = dot(c, c); if (r > 0.25) discard; gl_FragColor = vec4(vec3(1.0), vB * (1.0 - r * 3.2)); }' });
+      var innerMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.34 }), servoMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1.0 });
+      var J = {}, AX = {}, D = null, tags = [], NAMES = ['HEAD YAW', 'HEAD PITCH', 'BEAK', 'FLIPPER L', 'FLIPPER R', 'HIP L', 'HIP R', 'ANKLE L', 'ANKLE R'];
+      function piv(n) { return n === 'torso' ? [0, 0, 0] : D.pivot[n].at; }
+      function joint(n) { if (J[n]) return J[n]; var o = new THREE.Object3D(), par = D.parent[n], p = piv(n), pp = par ? piv(par) : [0, 0, 0]; o.position.set(p[0] - pp[0], p[1] - pp[1], p[2] - pp[2]); (par ? joint(par) : root).add(o); J[n] = o; if (n !== 'torso') { var a = D.pivot[n].axis; AX[n] = new THREE.Vector3(a[0], a[1], a[2]); } return o; }
+      function add(kind, mat, isPts) { Object.keys(D[kind]).forEach(function (g) { var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(dec(D[kind][g], D.q), 3)); var obj = isPts ? new THREE.Points(geo, mat) : new THREE.LineSegments(geo, mat), p = piv(g); obj.position.set(-p[0], -p[1], -p[2]); obj.frustumCulled = false; joint(g).add(obj); }); }
+      DATA.then(function (d) {
+        D = d; add('shell', pointMat, true); add('inner', innerMat, false); add('servo', servoMat, false);
+        d.labels.forEach(function (L) { if (L.minor && ['STEREO CAMERA', 'COMPUTE', 'CELLS'].indexOf(L.name) < 0) return; var a = new THREE.Object3D(), p = piv(L.group); a.position.set(L.at[0] - p[0], L.at[1] - p[1], L.at[2] - p[2]); joint(L.group).add(a); var el = document.createElement('div'); el.className = 'tag'; el.innerHTML = '<b></b><span></span>'; el.firstChild.textContent = L.name; stage.appendChild(el); tags.push({ a: a, el: el, idx: NAMES.indexOf(L.name) }); });
+      }).catch(function () {});
+      function plan(t) { var s = Math.sin; return [22 * s(0.42 * t) + 6 * s(1.1 * t + 0.6), 8 * s(0.63 * t + 1.2), beak, 20 * s(1.05 * t) + 8 * s(2.3 * t), -20 * s(1.05 * t + 0.5) - 8 * s(2.3 * t + 0.4), 10 * s(0.55 * t + 0.3), 10 * s(0.55 * t + 0.3), 6 * s(1.1 * t), 6 * s(1.1 * t)]; }
+      var dragging = false, lastX = 0, vel = 0.0022;
+      canvas.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; canvas.style.cursor = 'grabbing'; });
+      window.addEventListener('pointerup', function () { dragging = false; canvas.style.cursor = 'grab'; });
+      window.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - lastX; lastX = e.clientX; spin.rotation.y += dx * 0.008; vel = dx * 0.0004; });
+      function size() { var w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; var dist = 640 / Math.min(1, camera.aspect * 1.05); camera.position.set(0, 38, dist); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); wires.setAttribute('viewBox', '0 0 ' + w + ' ' + h); }
+      window.addEventListener('resize', size); size();
+      var v3 = new THREE.Vector3(), t0 = performance.now(), vis = true;
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(stage);
+      function layout(a) {
+        var w = stage.clientWidth, h = stage.clientHeight, L = [], Rr = [], html = '';
+        tags.forEach(function (t) { t.a.getWorldPosition(v3); v3.project(camera); t.x = (v3.x * 0.5 + 0.5) * w; t.y = (-v3.y * 0.5 + 0.5) * h; (t.x < w / 2 ? L : Rr).push(t); });
+        [L, Rr].forEach(function (col, side) {
+          col.sort(function (p, q) { return p.y - q.y; });
+          var top = 62, bottom = h - 64, gap = col.length > 1 ? Math.min(50, (bottom - top) / (col.length - 1)) : 0, y0 = (top + bottom) / 2 - gap * (col.length - 1) / 2;
+          col.forEach(function (t, i) {
+            var ly = y0 + gap * i, lx = side ? w - 132 : 132, ex = side ? lx - 10 : lx + 10;
+            t.el.className = 'tag ' + (side ? 'right' : 'left'); t.el.style.top = (ly - 12) + 'px';
+            if (side) { t.el.style.left = lx + 'px'; t.el.style.right = 'auto'; } else { t.el.style.right = (w - lx) + 'px'; t.el.style.left = 'auto'; }
+            t.el.lastChild.textContent = t.idx >= 0 ? (a[t.idx] >= 0 ? '+' : '') + a[t.idx].toFixed(1) + '°' : '';
+            html += '<path d="M' + t.x.toFixed(1) + ' ' + t.y.toFixed(1) + ' L' + (side ? ex - 24 : ex + 24) + ' ' + ly.toFixed(1) + ' L' + ex + ' ' + ly.toFixed(1) + '"/><circle cx="' + t.x.toFixed(1) + '" cy="' + t.y.toFixed(1) + '" r="2.2"/>';
+          });
+        });
+        wires.innerHTML = html;
+      }
+      var lastF = 0;
+      function loop(now, timed) {
+        if (!timed) requestAnimationFrame(loop); lastF = performance.now(); if (!vis) return;
+        var t = (now - t0) / 1000;
+        if (!voice.paused && env) { var k = Math.min(env.length - 1, Math.floor(voice.currentTime / vsecs * env.length)); beak = 15 * env[k]; showWave(); }
+        var a = plan(still ? 0 : t);
+        if (D) { var map = { neck: a[0], head: a[1], jaw: a[2], flL: a[3], flR: a[4], legL: a[5], legR: a[6], footL: a[7], footR: a[8] }; for (var n in map) if (J[n]) J[n].setRotationFromAxisAngle(AX[n], map[n] * 0.017453); }
+        if (!dragging && !still) { spin.rotation.y += vel; vel += (0.0018 - vel) * 0.02; }
+        uni.uScan.value = -120 + 250 * (0.5 - 0.5 * Math.cos((t % 5.2) / 5.2 * 6.2832));
+        renderer.render(scene, camera);
+        if (D && tags.length && stage.clientWidth > 520) layout(a);
+      }
+      setInterval(function () { if (performance.now() - lastF > 600) loop(performance.now(), true); }, 500);
+      loop(t0);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: '300px' }).observe(stage); else start();
+  })();
+})();
+</script>
+</body>
+</html>
